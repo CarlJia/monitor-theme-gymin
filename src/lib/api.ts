@@ -40,10 +40,6 @@ export type Node = {
   mem_total: number
   swap_total: number
   disk_total: number
-  price: number
-  currency: string
-  billing_cycle: string
-  expires_at: string | null
   traffic_limit: number
   traffic_mode: string
   traffic_reset_day: number

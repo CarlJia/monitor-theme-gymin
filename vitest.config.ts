@@ -9,7 +9,7 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
-      include: ["src/components/**/*.test.tsx"],
+      include: ["src/components/**/*.test.tsx", "src/lib/**/*.test.tsx"],
       environment: "jsdom",
     },
   }),

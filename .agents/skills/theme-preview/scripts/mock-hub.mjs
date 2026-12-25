@@ -36,8 +36,7 @@ const nodes = [
   {
     id: 1, name: "us-1", sort: 1, public: true, online: true, country: "US",
     os: "Debian 12", kernel: "6.1.0-18-amd64", arch: "x86_64", virt: "kvm",
-    cpu_name: "AMD EPYC 9634 24-Core Processor", cpu_cores: 2, price: 0, currency: "USD",
-    billing_cycle: "monthly", expires_at: expiry, traffic_limit: TiB, traffic_mode: "sum",
+    cpu_name: "AMD EPYC 9634 24-Core Processor", cpu_cores: 2, traffic_limit: TiB, traffic_mode: "sum",
     traffic_reset_day: 1, month_start: "2026-09-01", agent_version: "1.1.2",
     last_seen: Date.now() / 1000,
     mem_total: 2 * GiB, mem_used: 800358400, swap_total: 0, swap_used: 0,
@@ -49,8 +48,7 @@ const nodes = [
   {
     id: 2, name: "us-2", sort: 2, public: true, online: true, country: "US",
     os: "Debian 12", kernel: "6.1.0-18-amd64", arch: "x86_64", virt: "kvm",
-    cpu_name: "AMD EPYC 9634 24-Core Processor", cpu_cores: 2, price: 0, currency: "USD",
-    billing_cycle: "monthly", expires_at: expiry, traffic_limit: TiB, traffic_mode: "sum",
+    cpu_name: "AMD EPYC 9634 24-Core Processor", cpu_cores: 2, traffic_limit: TiB, traffic_mode: "sum",
     traffic_reset_day: 1, month_start: "2026-09-01", agent_version: "1.1.2",
     last_seen: Date.now() / 1000,
     mem_total: 2 * GiB, mem_used: 800358400, swap_total: 0, swap_used: 0,
@@ -62,8 +60,7 @@ const nodes = [
   {
     id: 3, name: "de-1", sort: 3, public: true, online: true, country: "DE",
     os: "Debian 12", kernel: "6.1.0-18-amd64", arch: "x86_64", virt: "kvm",
-    cpu_name: "Intel Xeon Platinum 8260", cpu_cores: 2, price: 0, currency: "EUR",
-    billing_cycle: "monthly", expires_at: expiry, traffic_limit: TiB, traffic_mode: "sum",
+    cpu_name: "Intel Xeon Platinum 8260", cpu_cores: 2, traffic_limit: TiB, traffic_mode: "sum",
     traffic_reset_day: 1, month_start: "2026-09-01", agent_version: "1.1.2",
     last_seen: Date.now() / 1000,
     mem_total: 2 * GiB, mem_used: 900 * 1024 * 1024, swap_total: 0, swap_used: 0,
@@ -75,8 +72,7 @@ const nodes = [
   {
     id: 4, name: "gb-1", sort: 4, public: true, online: false, country: "GB",
     os: "Debian 12", kernel: "6.1.0-18-amd64", arch: "x86_64", virt: "kvm",
-    cpu_name: "Intel Xeon E5-2680 v4", cpu_cores: 2, price: 0, currency: "GBP",
-    billing_cycle: "monthly", expires_at: expiry, traffic_limit: TiB, traffic_mode: "sum",
+    cpu_name: "Intel Xeon E5-2680 v4", cpu_cores: 2, traffic_limit: TiB, traffic_mode: "sum",
     traffic_reset_day: 1, month_start: "2026-09-01", agent_version: "1.1.2",
     last_seen: Date.now() / 1000 - 50 * 3600,
     mem_total: 2 * GiB, mem_used: 0, swap_total: 0, swap_used: 0,
@@ -88,8 +84,7 @@ const nodes = [
   {
     id: 5, name: "hk-1", sort: 5, public: true, online: true, country: "HK",
     os: "Debian 12", kernel: "6.1.0-18-amd64", arch: "x86_64", virt: "kvm",
-    cpu_name: "AMD EPYC 7K62 48-Core Processor", cpu_cores: 2, price: 0, currency: "CNY",
-    billing_cycle: "monthly", expires_at: expiry, traffic_limit: TiB, traffic_mode: "sum",
+    cpu_name: "AMD EPYC 7K62 48-Core Processor", cpu_cores: 2, traffic_limit: TiB, traffic_mode: "sum",
     traffic_reset_day: 1, month_start: "2026-09-01", agent_version: "1.1.2",
     last_seen: Date.now() / 1000,
     mem_total: 2 * GiB, mem_used: 1.24 * GiB, swap_total: 0, swap_used: 0,
@@ -101,8 +96,7 @@ const nodes = [
   {
     id: 6, name: "jp-1", sort: 6, public: true, online: false, country: "JP",
     os: "Debian 12", kernel: "6.1.0-18-amd64", arch: "x86_64", virt: "kvm",
-    cpu_name: "AMD EPYC 7443P 24-Core Processor", cpu_cores: 2, price: 0, currency: "JPY",
-    billing_cycle: "monthly", expires_at: expiry, traffic_limit: TiB, traffic_mode: "sum",
+    cpu_name: "AMD EPYC 7443P 24-Core Processor", cpu_cores: 2, traffic_limit: TiB, traffic_mode: "sum",
     traffic_reset_day: 1, month_start: "2026-09-01", agent_version: "1.1.2",
     last_seen: Date.now() / 1000 - 26 * 3600,
     mem_total: 2 * GiB, mem_used: 0, swap_total: 0, swap_used: 0,
@@ -114,8 +108,7 @@ const nodes = [
   {
     id: 7, name: "sg-1", sort: 7, public: true, online: true, country: "SG",
     os: "Debian 12", kernel: "6.1.0-18-amd64", arch: "x86_64", virt: "kvm",
-    cpu_name: "AMD EPYC 9354 32-Core Processor", cpu_cores: 2, price: 0, currency: "USD",
-    billing_cycle: "monthly", expires_at: expiry, traffic_limit: TiB, traffic_mode: "sum",
+    cpu_name: "AMD EPYC 9354 32-Core Processor", cpu_cores: 2, traffic_limit: TiB, traffic_mode: "sum",
     traffic_reset_day: 1, month_start: "2026-09-01", agent_version: "1.1.2",
     last_seen: Date.now() / 1000,
     mem_total: 2 * GiB, mem_used: 0.6 * GiB, swap_total: 0, swap_used: 0,
@@ -304,6 +297,33 @@ location.replace("/?preview=1");
       batch[n.id] = { ping, probes, loss }
     }
     res.end(JSON.stringify(batch))
+    return
+  }
+  if (url.pathname === "/api/theme/blocks") {
+    // The generic slot endpoint: the theme asks for a slot and gets blocks back,
+    // with no idea which plugin produced them. The mock answers with one
+    // plugin's worth of facts and badges so the layout can be judged.
+    res.setHeader("content-type", "application/json")
+    const slot = url.searchParams.get("slot")
+    const asked = url.searchParams.get("node")
+    const wanted = asked ? nodes.filter((n) => String(n.id) === asked) : nodes
+    const blocks = {}
+    for (const n of wanted) {
+      // 中性文案：主题不认识任何插件，预览里也不该长出某个插件的业务词汇。
+      const items = [
+        { type: "facts", items: [
+          { label: "配额", value: "80%" },
+          { label: "有效期", value: expiry },
+        ] },
+      ]
+      const badge = { type: "badge", text: `${77} 天后到期`, tone: "warn" }
+      blocks[n.id] = slot === "node.card" ? [badge] : items
+    }
+    res.end(JSON.stringify(
+      slot === "node.card"
+        ? { protocol: 1, nodes: blocks }
+        : { protocol: 1, blocks: blocks[wanted[0]?.id] ?? [] },
+    ))
     return
   }
   const detail = /^\/api\/nodes\/(\d+)\/metrics$/.exec(url.pathname)
