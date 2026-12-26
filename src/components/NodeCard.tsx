@@ -8,7 +8,8 @@ import { OsIcon } from "@/components/OsIcon"
 import { PublicRemark } from "@/components/PublicRemark"
 import { QualitySlot } from "@/components/QualityBand"
 import type { Node } from "@/lib/api"
-import { bytes, daysUntil, FOREVER, osName, pair, percent, rate, uptime } from "@/lib/format"
+import { bytes, FOREVER, osName, pair, percent, rate, uptime } from "@/lib/format"
+import { badgeClass, type ThemeBadgeBlock } from "@/lib/theme-client"
 import type { ProbeSeries } from "@/lib/quality"
 import { monthUsage, trafficFoot } from "@/lib/traffic"
 import { cn } from "@/lib/utils"
@@ -65,16 +66,25 @@ export function Country({ node }: { node: Node }) {
   )
 }
 
-// No date means nothing expires: a permanent host, or one with no renewal set. A
-// blank corner asserts neither.
-function Expiry({ node }: { node: Node }) {
-  const days = daysUntil(node.expires_at)
-  if (days === null) return <span className="text-xs text-muted-foreground" title="永不到期">{FOREVER}</span>
-  const tone = days < 0 ? "text-destructive" : days <= 7 ? "text-warn" : "text-muted-foreground"
+// 角标内容由插件经通用挂载点提供（到期、额度……）。主题不解释内容，也
+// 不保留任何插件专属字段：没有插件给出角标时，这一角什么都不显示。
+function Badges({ badges }: { badges: ThemeBadgeBlock[] }) {
+  if (badges.length === 0) return null
   return (
-    <span className={cn("tnum text-xs", tone)}>
-      {days < 0 ? `已过期 ${-days} 天` : `${days} 天后到期`}
-    </span>
+    <>
+      {badges.map((b, i) => (
+        // key 里带下标：两个插件可能给出完全相同的文本（都是「告警」之类），
+        // 只拿文本当 key 会撞车，React 会警告并可能丢掉一项。max-w + truncate：
+        // 角标列不收缩（shrink-0），没有宽度上限就会把卡片撑破。
+        <span
+          key={`${b.tone}-${b.text}-${i}`}
+          title={b.text}
+          className={cn("tnum max-w-[10rem] truncate text-xs", badgeClass(b.tone))}
+        >
+          {b.text}
+        </span>
+      ))}
+    </>
   )
 }
 
@@ -82,11 +92,14 @@ export function NodeCard({
   node,
   onOpen,
   quality,
+  badges,
 }: {
   node: Node
   onOpen: () => void
   /** Per-node series: undefined = toggle off, null = loading, [] = no probe. */
   quality?: ProbeSeries[] | null
+  /** Plugin-provided corner badges, via the generic theme slot. */
+  badges?: ThemeBadgeBlock[]
 }) {
   const m = node.metrics
   // 发行版名交给图标，虚拟化与架构留在文字里：这两者没有能一眼认出的标志，
@@ -136,7 +149,7 @@ export function NodeCard({
         {/* State right, identity left, one line each. */}
         <div className="flex shrink-0 flex-col items-end gap-1">
           <Status node={node} />
-          <Expiry node={node} />
+          <Badges badges={badges ?? []} />
         </div>
       </div>
 

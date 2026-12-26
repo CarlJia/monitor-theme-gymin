@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
 import { api, useNodes, type Node } from "@/lib/api"
+import { useThemeBadges } from "@/lib/theme-client"
 import { bandsFor, qualityViewState, useQuality } from "@/lib/quality"
 import { readQualityOn, saveQualityOn } from "@/lib/quality-toggle"
 import { readView, saveView, type View } from "@/lib/view"
@@ -221,6 +222,10 @@ export default function App() {
     [sorted, country],
   )
   const selected = useMemo(() => sorted.find((n) => n.id === open), [sorted, open])
+  // 插件经通用挂载点提供的卡片角标。整批一次取回，主题不认识提供它们的插件。
+  // 用全部节点而不是当前筛选出来的那些：接口本来就一次返回所有节点的角标，
+  // 键按 id 集合算——筛选不该让角标先空一次再重取。
+  const badges = useThemeBadges(sorted.map((n) => n.id))
 
   // `/node/{id}` is a page people bookmark and share, so the tab needs the node's
   // name. The site name rather than a fixed string, since the hub lets an operator
@@ -320,6 +325,7 @@ export default function App() {
                     node={n}
                     onOpen={() => go(n.id)}
                     quality={bandsFor(quality, n.id)}
+                    badges={badges[n.id]}
                   />
                 ))}
               </div>

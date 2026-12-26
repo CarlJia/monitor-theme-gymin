@@ -10,8 +10,9 @@ import { Country, Status } from "@/components/NodeCard"
 import { OsIcon } from "@/components/OsIcon"
 import { PublicRemark } from "@/components/PublicRemark"
 import { api, type Node } from "@/lib/api"
+import { useThemeFacts } from "@/lib/theme-client"
 import {
-  axisBytes, axisTop, bytes, clockFor, latencyAxis, quarters, cpuName, CYCLES, FOREVER, money, osName, rate, timeTicks,
+  axisBytes, axisTop, bytes, clockFor, latencyAxis, quarters, cpuName, osName, rate, timeTicks,
 } from "@/lib/format"
 import { groupByProbe, isTimeout, lossText, type Loss, type PingPoint, type Probes } from "@/lib/quality"
 
@@ -156,6 +157,9 @@ export function NodeDetail({ node }: { node: Node }) {
   const [zoom, setZoom] = useState<[number, number] | null>(null)
   // Where the chart begins on screen, so its height can occupy the remainder.
   const [chartTop, setChartTop] = useState(0)
+  // 插件经通用挂载点提供的额外事实（续费、到期……）。主题不认识任何插件，
+  // 只把「标签 + 文本」摆进事实区——内容与口径都归插件自己。
+  const pluginFacts = useThemeFacts(node.id)
 
   useEffect(() => {
     let active = true
@@ -325,15 +329,11 @@ export function NodeDetail({ node }: { node: Node }) {
             .join(" · ")}
         />
         <Fact label="今日流量" value={`↓ ${bytes(node.day_rx)} · ↑ ${bytes(node.day_tx)}`} />
-        <Fact
-          label="续费"
-          value={[
-            node.price > 0
-              ? `${money(node.price, node.currency)} / ${CYCLES[node.billing_cycle] ?? node.billing_cycle}`
-              : "免费",
-            node.expires_at ? `${node.expires_at} 到期` : FOREVER,
-          ].join(" · ")}
-        />
+        {/* key 带下标：两个插件可能给出完全相同的一行事实，光靠 label+value
+            拼出来的键会撞车，React 会警告并可能丢掉一项。 */}
+        {pluginFacts.map((f, i) => (
+          <Fact key={`${f.label}-${f.value}-${i}`} label={f.label} value={f.value} />
+        ))}
       </dl>
 
       {/* 私有备注 `remark`：README「主题契约」写明匿名访问 /nodes 的响应不含

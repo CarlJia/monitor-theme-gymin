@@ -3,7 +3,7 @@
 // requires no runner, framework or dependency.
 //
 // Nothing imports it, so the bundle never includes it.
-import { axisBytes, axisTop, bytes, cpuName, daysUntil, latencyAxis, osName, pair, quarters, timeTicks, uptime } from "./format.ts"
+import { axisBytes, axisTop, bytes, cpuName, latencyAxis, osName, pair, quarters, timeTicks, uptime } from "./format.ts"
 
 let failed = 0
 function eq(got: unknown, want: unknown, what: string) {
@@ -89,19 +89,6 @@ eq(latencyAxis(-1, -1), { domain: [0, 40], ticks: [0, 40] }, "全是超时标记
     "刻度间距均匀",
   )
   eq(timeTicks(to, to - day), [], "反向区间不产出刻度")
-}
-
-// daysUntil: whole days, negative once past, null when there is no date.
-{
-  const at = (days: number) => {
-    const d = new Date()
-    d.setDate(d.getDate() + days)
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
-  }
-  eq(daysUntil(at(10)), 10, "十天后")
-  eq(daysUntil(at(-3)), -3, "已过期为负")
-  eq(daysUntil(null), null, "无到期日")
-  eq(daysUntil("不是日期"), null, "无法解析的日期")
 }
 
 eq(uptime(0), "—", "没上报过就不写时长")

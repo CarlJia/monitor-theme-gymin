@@ -8,7 +8,7 @@
     "dev:mock": "node scripts/dev-mock.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node src/lib/format.test.ts && node src/lib/api.test.ts && node src/lib/view.test.ts && node src/lib/traffic.test.ts && node src/lib/geo.test.ts && node src/lib/flags.test.ts && node src/lib/map-aggregate.test.ts && node src/lib/quality.test.ts && node src/lib/quality-toggle.test.ts && node src/lib/os.test.ts && vitest run",
+    "test": "node src/lib/format.test.ts && node src/lib/api.test.ts && node src/lib/view.test.ts && node src/lib/traffic.test.ts && node src/lib/geo.test.ts && node src/lib/flags.test.ts && node src/lib/map-aggregate.test.ts && node src/lib/quality.test.ts && node src/lib/quality-toggle.test.ts && node src/lib/os.test.ts && node src/lib/theme.test.ts && vitest run",
     "preview": "vite preview",
     "package-theme": "node scripts/package-theme.mjs"
   },

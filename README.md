@@ -77,6 +77,7 @@ npm run build && npm run package-theme
 | `GET /api/nodes` | 节点列表、实时指标和累计流量 |
 | `GET /api/nodes/{id}/metrics` | 历史指标和延迟记录 |
 | `GET /api/nodes/quality` | 全节点最近一小时的延迟/丢包带宽，按节点 id 给出；公开页开启时匿名可用 |
+| `GET /api/theme/blocks` | 通用挂载点片段：`?slot=node.detail&node=<id>` 取某个节点的事实块，`?slot=node.card` 一次取所有可见节点的角标 |
 | `GET /api/ws` | 每 2 秒推送一次节点快照的 WebSocket |
 
 `metrics` 的三个查询参数都可省：
@@ -95,6 +96,20 @@ npm run build && npm run package-theme
 算出 50%。
 
 匿名访问 `GET /api/nodes` 仅返回 `public=1` 的节点，响应中不含 `ip`、`ipv4`、`ipv6`、`observed_ip`、`hostname`、`remark`、`public_remark`（公开备注源文本）、`agent_version`、`token`，`metrics` 也按白名单裁剪。公开备注以 hub 渲染后的 `public_remark_html`（HTML 字符串）随公开帧下发、匿名可见——它是受信任的管理员内容，hub 端**未净化**，主题以 `dangerouslySetInnerHTML` 渲染；私有 `remark` 仍仅管理员可见。字段定义以 hub 的 `src/api.rs` 为准。
+
+## 插件挂载点
+
+主题不认识任何插件。它只按固定挂载点向 hub 要「通用 UI 片段」，由 hub 聚合所有
+声明了该挂载点的已启用插件：
+
+| 挂载点 | 片段形态 | 摆在哪 |
+|---|---|---|
+| `node.detail` | `{"type":"facts","items":[{"label","value"}]}` | 节点详情页的事实区 |
+| `node.card` | `{"type":"badge","text","tone"}` | 节点卡片右上角的角标 |
+
+主题只认这两种形态，**不解释内容**：续费、到期这类业务口径由插件自己拼好文案，
+主题不持有任何插件专属字段，也不为某个插件保留位置。取不到片段时（没有插件、
+插件失败、接口不可用）页面照常显示，只是少这些内容。
 
 未知路径回落到主题的 `dist/index.html`，客户端路由可用。`/admin/*` 由 hub 内置后台接管，不属于主题契约。
 
